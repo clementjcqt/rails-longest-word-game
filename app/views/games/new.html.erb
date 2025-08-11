@@ -1,0 +1,17 @@
+<div class="container text-center">
+  <h1 class="pt-4">Find the biggest word from the list</h1>
+  <ul class="container d-flex mt-4 m-2">
+    <% @letters.each do |letter| %>
+      <li class="col-1 list-group-item fs-1 bg-primary rounded text-white mt-4 m-2 p-3 shadow"><%= letter %></li>
+    <% end %>
+  </ul>
+</div>
+<div class="container col-6">
+  <h5 class="text-center mt-3">What is the longest word you can find?</h5>
+  <form action="/score" method="post" data-turbo="false" class="input-group mt-4 p-2">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+    <%= hidden_field_tag :letters, @letters.join %>
+    <input type="text" name="word" class="form-control p-2" placeholder="Type your word here" aria-label="Type your word here" aria-describedby="button-addon2">
+    <button class="btn btn-outline-secondary" type="submit" id="button-addon2">Play</button>
+  </form>
+</div>
